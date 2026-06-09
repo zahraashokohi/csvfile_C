@@ -85,10 +85,8 @@ int32_t readCSVRow(const char *filePath, FieldDescriptor fields[])
     }
     removeNewline(line);
     char *token = strtok(line, ",");
-    int32_t i = 0;
-    while (token != NULL && i < SIZE_OF_FIELD)
+    for (uint32_t i = 0; token != NULL && i < SIZE_OF_FIELD; i++)
     {
-        void *fieldPtr = NULL;
         switch (fields[i].type)
         {
             case TYPE_UINT8:
@@ -96,34 +94,23 @@ int32_t readCSVRow(const char *filePath, FieldDescriptor fields[])
                 printf(" value = %d , toke = %c, i = %d \r\n" , *(uint8_t *)fields[i].value, (token), i );
                 break;
             case TYPE_INT:
-               // *(int *)fieldPtr = atoi(token);
-              //  printf(" value = %d , toke = %d, i = %d \r\n" , *(int *)fields[i].value, (token), i );
                 *(int *)fields[i].value = atoi(token);
                 printf(" value = %d , toke = %c, i = %d \r\n" , *(int *)fields[i].value, (token), i );
                 break;
             case TYPE_FLOAT:
-              //  *(float *)fieldPtr = (float)atof(token);
                *(float *)fields[i].value = (float)atof(token);
                printf(" value = %f , toke = %c, i = %d \r\n" , *(float *)fields[i].value, (float)atof(token), i );
                 break;
             case TYPE_DOUBLE:
-               // *(double *)fieldPtr = atof(token);
                  *(double *)fields[i].value = (double)atof(token);
                 break;
             case TYPE_STRING:
-               // strncpy((char *)fieldPtr, token, 5);
-                //(char *)fields[i].value = (float)atof(token);
                  strncpy((char *)fields[i].value, token, 5);
-              //  ((char *)fieldPtr)[5 - 1] = '\0';
                 break;
             default:
                 break;
         }
-    //    fields[i].value = &fieldPtr;
-     //
         token = strtok(NULL, ",");
-        i++;
-
     }
     csv_close(file);
     return 1;
