@@ -1,0 +1,2 @@
+frequency,local,symbolRate,signalMode,lnbVoltage,polarization,satelliteLong,magXOffset,magYOffset,magXScale,magYScale,magTiltScale,declination,tiltOffset,azimuthOffset,latDefault,longDefault,gpsOverWrite,selectedPreset,baudrate,ipAddress,lastAzimuth,lastElevation,lastPolar,uuid,flashCycle,password,selectPresetIndex,peakDoneMargin,CRC_V
+11270.00,9750,27500,0,1,0,26.00,700,900,0.00,0.00,0.00,5.00,-19.00,12.50,35.69,51.39,0,0,6,108,134.23,35.35,13.56,0,0,1234,0,0.30,0

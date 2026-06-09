@@ -1,0 +1,7 @@
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+obj/Debug/csv.o
+obj/Debug/csvport.o
+obj/Debug/main.o
+csvfile.depend
